@@ -25,5 +25,40 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12.Lib
     public class DataService
     {
 
+        public List<Computer> LoadComputers(string filePath)
+        {
+            var result = new List<Computer>();
+            string[] lines = File.ReadAllLines(filePath, Encoding.UTF8);
+
+            for (int i = 1; i < lines.Length; i++)
+            {
+                if (string.IsNullOrWhiteSpace(lines[i]))
+                {
+                    continue;
+                }
+                string[] p = lines[i].Split(';');
+                if (p.Length != 7)
+                {
+                    throw new FormatException("Строка " + (i + 1) + ": ожидается 7 полей, найдено " + p.Length + ".");
+                }
+                try
+                {
+                    var c = new Computer();
+                    c.Firm = p[0];
+                    c.Cpu = p[1];
+                    c.Ghz = double.Parse(p[2], CultureInfo.InvariantCulture);
+                    c.Ram = int.Parse(p[3], CultureInfo.InvariantCulture);
+                    c.Hdd = int.Parse(p[4], CultureInfo.InvariantCulture);
+                    c.ReleaseDate = DateTime.ParseExact(p[5], "yyyy-MM-dd", CultureInfo.InvariantCulture);
+                    c.Dealer = p[6];
+                    result.Add(c);
+                }
+                catch (FormatException)
+                {
+                    throw new FormatException("Строка " + (i + 1) + ": неверный формат числа или даты.");   
+                }
+            }
+            return result;
+        }
     }
 }

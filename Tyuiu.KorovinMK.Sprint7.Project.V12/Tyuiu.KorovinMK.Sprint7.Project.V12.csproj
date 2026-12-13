@@ -11,5 +11,9 @@
   <ItemGroup>
     <ProjectReference Include="..\Tyuiu.KorovinMK.Sprint7.Project.V12.Lib\Tyuiu.KorovinMK.Sprint7.Project.V12.Lib.csproj" />
   </ItemGroup>
-
+	<ItemGroup>
+		<None Update="computers.csv">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
 </Project>
