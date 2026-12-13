@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMain_KMK));
             dataGridViewComputers_KMK = new DataGridView();
             ColumnFirm_KMK = new DataGridViewTextBoxColumn();
             ColumnCpu_KMK = new DataGridViewTextBoxColumn();
@@ -36,7 +37,10 @@
             ColumnRam_KMK = new DataGridViewTextBoxColumn();
             ColumnHdd_KMK = new DataGridViewTextBoxColumn();
             ColumnReleaseDate_KMK = new DataGridViewTextBoxColumn();
+            toolStripMain_KMK = new ToolStrip();
+            toolStripButtonOpenFile_KMK = new ToolStripButton();
             ((System.ComponentModel.ISupportInitialize)dataGridViewComputers_KMK).BeginInit();
+            toolStripMain_KMK.SuspendLayout();
             SuspendLayout();
             // 
             // dataGridViewComputers_KMK
@@ -47,13 +51,13 @@
             dataGridViewComputers_KMK.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewComputers_KMK.Columns.AddRange(new DataGridViewColumn[] { ColumnFirm_KMK, ColumnCpu_KMK, ColumnGhz_KMK, ColumnRam_KMK, ColumnHdd_KMK, ColumnReleaseDate_KMK });
             dataGridViewComputers_KMK.Dock = DockStyle.Fill;
-            dataGridViewComputers_KMK.Location = new Point(0, 0);
+            dataGridViewComputers_KMK.Location = new Point(0, 25);
             dataGridViewComputers_KMK.MultiSelect = false;
             dataGridViewComputers_KMK.Name = "dataGridViewComputers_KMK";
             dataGridViewComputers_KMK.ReadOnly = true;
             dataGridViewComputers_KMK.RowHeadersVisible = false;
             dataGridViewComputers_KMK.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridViewComputers_KMK.Size = new Size(800, 450);
+            dataGridViewComputers_KMK.Size = new Size(800, 425);
             dataGridViewComputers_KMK.TabIndex = 0;
             dataGridViewComputers_KMK.CellContentClick += dataGridViewComputers_KMK_CellContentClick;
             // 
@@ -101,17 +105,42 @@
             ColumnReleaseDate_KMK.Name = "ColumnReleaseDate_KMK";
             ColumnReleaseDate_KMK.ReadOnly = true;
             // 
+            // toolStripMain_KMK
+            // 
+            toolStripMain_KMK.Items.AddRange(new ToolStripItem[] { toolStripButtonOpenFile_KMK });
+            toolStripMain_KMK.Location = new Point(0, 0);
+            toolStripMain_KMK.Name = "toolStripMain_KMK";
+            toolStripMain_KMK.Size = new Size(800, 25);
+            toolStripMain_KMK.TabIndex = 1;
+            toolStripMain_KMK.Text = "toolStrip1";
+            toolStripMain_KMK.ItemClicked += toolStripMain_KMK_ItemClicked;
+            // 
+            // toolStripButtonOpenFile_KMK
+            // 
+            toolStripButtonOpenFile_KMK.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            toolStripButtonOpenFile_KMK.Image = (Image)resources.GetObject("toolStripButtonOpenFile_KMK.Image");
+            toolStripButtonOpenFile_KMK.ImageTransparentColor = Color.Magenta;
+            toolStripButtonOpenFile_KMK.Name = "toolStripButtonOpenFile_KMK";
+            toolStripButtonOpenFile_KMK.Size = new Size(58, 22);
+            toolStripButtonOpenFile_KMK.Text = "Открыть";
+            toolStripButtonOpenFile_KMK.ToolTipText = "Открыть файл данных в CSV";
+            toolStripButtonOpenFile_KMK.Click += toolStripButtonOpenFile_KMK_Click;
+            // 
             // FormMain_KMK
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
             Controls.Add(dataGridViewComputers_KMK);
+            Controls.Add(toolStripMain_KMK);
             Name = "FormMain_KMK";
             Text = "Form1";
             Load += FormMain_KMK_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridViewComputers_KMK).EndInit();
+            toolStripMain_KMK.ResumeLayout(false);
+            toolStripMain_KMK.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -123,5 +152,7 @@
         private DataGridViewTextBoxColumn ColumnRam_KMK;
         private DataGridViewTextBoxColumn ColumnHdd_KMK;
         private DataGridViewTextBoxColumn ColumnReleaseDate_KMK;
+        private ToolStrip toolStripMain_KMK;
+        private ToolStripButton toolStripButtonOpenFile_KMK;
     }
 }
