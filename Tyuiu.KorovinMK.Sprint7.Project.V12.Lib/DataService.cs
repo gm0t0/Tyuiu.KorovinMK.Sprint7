@@ -60,5 +60,23 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12.Lib
             }
             return result;
         }
+        public string? GetComputerError(Computer c)
+        {
+            if (string.IsNullOrWhiteSpace(c.Firm))
+                return "Введите фирму-изготовителя.";
+            if (string.IsNullOrWhiteSpace(c.Cpu))
+                return "Введите тип процессора.";
+            if (c.Ghz <= 0)
+                return "Частота должна быть больше нуля.";
+            if (c.Ram <= 0)
+                return "Объём ОЗУ должен быть больше нуля.";
+            if (c.Hdd <= 0)
+                return "Объём диска должен быть больше нуля.";
+
+            if (c.Firm.Contains(';') || c.Cpu.Contains(';') || (c.Dealer ?? "").Contains(';'))
+                return "Символ «;» использовать нельзя.";
+
+            return null;
+        }
     }
 }

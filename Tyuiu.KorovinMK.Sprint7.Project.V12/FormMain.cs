@@ -50,7 +50,7 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12
 
         private void FormMain_KMK_Load(object sender, EventArgs e)
         {
-            
+
 
         }
 
@@ -71,6 +71,76 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12
                     LoadComputersFormFile(dialog.FileName);
                 }
             }
+        }
+        private Computer? GetSelectedComputer()
+        {
+            return dataGridViewComputers_KMK.CurrentRow?.DataBoundItem as Computer;
+        }
+
+        private void toolStripButtonAddComputer_KMK_Click(object sender, EventArgs e)
+        {
+            using (var form = new FormEditComputer_KMK())
+            {
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    allComputers_KMK.Add(form.Result);
+                    ShowComputers(allComputers_KMK);
+                }
+            }
+
+        }
+
+        private void toolStripButtonEditComputer_KMK_Click(object sender, EventArgs e)
+        {
+            Computer? selected = GetSelectedComputer();
+            if(selected == null)
+            {
+                MessageBox.Show("Сначала выберите строку в таблице.", "Изменение записи",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            using (var form = new FormEditComputer_KMK(selected))
+            {
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    Computer r = form.Result;
+                    selected.Firm = r.Firm;
+                    selected.Cpu = r.Cpu;
+                    selected.Ghz = r.Ghz;
+                    selected.Ram = r.Ram;
+                    selected.Hdd = r.Hdd;
+                    selected.ReleaseDate = r.ReleaseDate;
+                    selected.Dealer = r.Dealer;
+                    ShowComputers(allComputers_KMK);
+                }
+
+            }
+
+        }
+
+        private void toolStripButtonDeleteComputer_KMK_Click(object sender, EventArgs e)
+        {
+            Computer? selected = GetSelectedComputer();
+            if (selected == null)
+            {
+                MessageBox.Show("Сначала выберите строку в таблице.", "Изменение записи",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            DialogResult answer = MessageBox.Show(
+        "Удалить запись «" + selected.Firm + " " + selected.Cpu + "»?",
+        "Удаление записи",
+        MessageBoxButtons.YesNo,
+        MessageBoxIcon.Question);
+
+            if (answer == DialogResult.Yes)
+            {
+                allComputers_KMK.Remove(selected);
+                ShowComputers(allComputers_KMK);
+            }
+
         }
     }
 }

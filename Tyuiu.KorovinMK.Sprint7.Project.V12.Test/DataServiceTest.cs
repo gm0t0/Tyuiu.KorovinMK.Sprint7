@@ -16,6 +16,19 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12.Test
             File.WriteAllLines(path, lines);
             return path;
         }
+        private Computer CreateValidComputer()
+        {
+            return new Computer
+            {
+                Firm = "ASUS",
+                Cpu = "Intel i7",
+                Ghz = 4.1,
+                Ram = 32,
+                Hdd = 1000,
+                ReleaseDate = new DateTime(2024, 1, 21),
+                Dealer = "DNS"
+            };
+        }
         [TestMethod]
 
         public void LoadComputers_ValidFile_ReturnsAllRecords()
@@ -135,5 +148,50 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12.Test
             var ds = new DataService();
             Assert.ThrowsExactly<FileNotFoundException>(() => ds.LoadComputers("no_such_file.csv"));
         }
-    }
+        [TestMethod]
+
+        public void GetComputerError_ValidComputer_ReturnsNull()
+        { 
+            var ds = new DataService();
+
+            string? error = ds.GetComputerError(CreateValidComputer());
+
+            Assert.IsNull(error);
+        }
+        [TestMethod]
+        public void GetComputerError_EmptyFirm_ReturnsMessage()
+        {
+            var ds = new DataService();
+            Computer c = CreateValidComputer();
+            c.Firm = "   ";
+
+            string? error = ds.GetComputerError(c);
+
+            Assert.IsNotNull(error);
+        }
+        [TestMethod]
+        public void GetComputerError_SemicolonInCpu_ReturnsMessage()
+        {
+            var ds = new DataService();
+            Computer c = CreateValidComputer();
+            c.Cpu = "Intel; i7";
+
+            string? error = ds.GetComputerError(c);
+
+            Assert.IsNotNull(error);
+        }
+        [TestMethod]
+        public void GetComputerError_ZeroRam_ReturnsMessage()
+        {
+            var ds = new DataService();
+            Computer c = CreateValidComputer();
+            c.Ram = 0;
+
+            string? error = ds.GetComputerError(c);
+
+            Assert.IsNotNull(error);
+        }
+
+
+        }
 }
