@@ -93,7 +93,7 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12
         private void toolStripButtonEditComputer_KMK_Click(object sender, EventArgs e)
         {
             Computer? selected = GetSelectedComputer();
-            if(selected == null)
+            if (selected == null)
             {
                 MessageBox.Show("Сначала выберите строку в таблице.", "Изменение записи",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -141,6 +141,49 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12
                 ShowComputers(allComputers_KMK);
             }
 
+        }
+
+        private bool SaveComputersToFile(string path)
+        {
+            try
+            {
+                dataService_KMK.SaveComputers(path, allComputers_KMK);
+                computersPath_KMK = path;
+                toolStripStatusLabelInfo_KMK.Text = "Сохранено: " + path;
+                return true;
+            }
+            catch (IOException ex)
+            {
+                MessageBox.Show(ex.Message, "Не удалось сохранить файл",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MessageBox.Show(ex.Message, "Нет доступа для записи",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
+        private void toolStripButtonSaveFile_KMK_Click(object sender, EventArgs e)
+        {
+            SaveComputersToFile(computersPath_KMK);
+        }
+        private void toolStripButtonSaveFileAs_KMK_Click(object sender, EventArgs e)
+        {
+            using (var dialog = new SaveFileDialog())
+            {
+                dialog.Title = "Сохранить файл данных";
+                dialog.Filter = "Файлы CSV (*.csv)|*.csv|Все файлы (*.*)|*.*";
+                dialog.DefaultExt = "csv";
+                dialog.InitialDirectory = Path.GetDirectoryName(computersPath_KMK);
+                dialog.FileName = Path.GetFileName(computersPath_KMK);
+
+                if (dialog.ShowDialog() == DialogResult.OK)
+                {
+                    SaveComputersToFile(dialog.FileName);
+                }
+            }
         }
     }
 }

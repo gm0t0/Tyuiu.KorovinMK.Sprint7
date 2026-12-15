@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMain_KMK));
             dataGridViewComputers_KMK = new DataGridView();
             ColumnFirm_KMK = new DataGridViewTextBoxColumn();
@@ -39,12 +39,17 @@
             ColumnReleaseDate_KMK = new DataGridViewTextBoxColumn();
             toolStripMain_KMK = new ToolStrip();
             toolStripButtonOpenFile_KMK = new ToolStripButton();
+            toolStripSeparator1 = new ToolStripSeparator();
             toolStripButtonAddComputer_KMK = new ToolStripButton();
             toolStripButtonEditComputer_KMK = new ToolStripButton();
             toolStripButtonDeleteComputer_KMK = new ToolStripButton();
-            toolStripSeparator1 = new ToolStripSeparator();
+            toolStripButtonSaveFile_KMK = new ToolStripButton();
+            toolStripButtonSaveFileAs_KMK = new ToolStripButton();
+            statusStripMain_KMK = new StatusStrip();
+            toolStripStatusLabelInfo_KMK = new ToolStripStatusLabel();
             ((System.ComponentModel.ISupportInitialize)dataGridViewComputers_KMK).BeginInit();
             toolStripMain_KMK.SuspendLayout();
+            statusStripMain_KMK.SuspendLayout();
             SuspendLayout();
             // 
             // dataGridViewComputers_KMK
@@ -61,7 +66,7 @@
             dataGridViewComputers_KMK.ReadOnly = true;
             dataGridViewComputers_KMK.RowHeadersVisible = false;
             dataGridViewComputers_KMK.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridViewComputers_KMK.Size = new Size(800, 425);
+            dataGridViewComputers_KMK.Size = new Size(800, 403);
             dataGridViewComputers_KMK.TabIndex = 0;
             dataGridViewComputers_KMK.CellContentClick += dataGridViewComputers_KMK_CellContentClick;
             // 
@@ -103,15 +108,15 @@
             // ColumnReleaseDate_KMK
             // 
             ColumnReleaseDate_KMK.DataPropertyName = "ReleaseDate";
-            dataGridViewCellStyle6.Format = "yyyy-MM-dd";
-            ColumnReleaseDate_KMK.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle1.Format = "yyyy-MM-dd";
+            ColumnReleaseDate_KMK.DefaultCellStyle = dataGridViewCellStyle1;
             ColumnReleaseDate_KMK.HeaderText = "Дата";
             ColumnReleaseDate_KMK.Name = "ColumnReleaseDate_KMK";
             ColumnReleaseDate_KMK.ReadOnly = true;
             // 
             // toolStripMain_KMK
             // 
-            toolStripMain_KMK.Items.AddRange(new ToolStripItem[] { toolStripButtonOpenFile_KMK, toolStripSeparator1, toolStripButtonAddComputer_KMK, toolStripButtonEditComputer_KMK, toolStripButtonDeleteComputer_KMK });
+            toolStripMain_KMK.Items.AddRange(new ToolStripItem[] { toolStripButtonOpenFile_KMK, toolStripSeparator1, toolStripButtonAddComputer_KMK, toolStripButtonEditComputer_KMK, toolStripButtonDeleteComputer_KMK, toolStripButtonSaveFile_KMK, toolStripButtonSaveFileAs_KMK });
             toolStripMain_KMK.Location = new Point(0, 0);
             toolStripMain_KMK.Name = "toolStripMain_KMK";
             toolStripMain_KMK.Size = new Size(800, 25);
@@ -129,6 +134,11 @@
             toolStripButtonOpenFile_KMK.Text = "Открыть";
             toolStripButtonOpenFile_KMK.ToolTipText = "Открыть файл данных в CSV";
             toolStripButtonOpenFile_KMK.Click += toolStripButtonOpenFile_KMK_Click;
+            // 
+            // toolStripSeparator1
+            // 
+            toolStripSeparator1.Name = "toolStripSeparator1";
+            toolStripSeparator1.Size = new Size(6, 25);
             // 
             // toolStripButtonAddComputer_KMK
             // 
@@ -163,10 +173,42 @@
             toolStripButtonDeleteComputer_KMK.ToolTipText = "Удалить выбранную запись";
             toolStripButtonDeleteComputer_KMK.Click += toolStripButtonDeleteComputer_KMK_Click;
             // 
-            // toolStripSeparator1
+            // toolStripButtonSaveFile_KMK
             // 
-            toolStripSeparator1.Name = "toolStripSeparator1";
-            toolStripSeparator1.Size = new Size(6, 25);
+            toolStripButtonSaveFile_KMK.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            toolStripButtonSaveFile_KMK.Image = (Image)resources.GetObject("toolStripButtonSaveFile_KMK.Image");
+            toolStripButtonSaveFile_KMK.ImageTransparentColor = Color.Magenta;
+            toolStripButtonSaveFile_KMK.Name = "toolStripButtonSaveFile_KMK";
+            toolStripButtonSaveFile_KMK.Size = new Size(69, 22);
+            toolStripButtonSaveFile_KMK.Text = "Сохранить";
+            toolStripButtonSaveFile_KMK.ToolTipText = "Сохранить данные в текущий файл CSV";
+            toolStripButtonSaveFile_KMK.Click += this.toolStripButtonSaveFile_KMK_Click;
+            // 
+            // toolStripButtonSaveFileAs_KMK
+            // 
+            toolStripButtonSaveFileAs_KMK.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            toolStripButtonSaveFileAs_KMK.Image = (Image)resources.GetObject("toolStripButtonSaveFileAs_KMK.Image");
+            toolStripButtonSaveFileAs_KMK.ImageTransparentColor = Color.Magenta;
+            toolStripButtonSaveFileAs_KMK.Name = "toolStripButtonSaveFileAs_KMK";
+            toolStripButtonSaveFileAs_KMK.Size = new Size(99, 22);
+            toolStripButtonSaveFileAs_KMK.Text = "Сохранить как...";
+            toolStripButtonSaveFileAs_KMK.ToolTipText = "Сохранить данные в новый файл CSV";
+            toolStripButtonSaveFileAs_KMK.Click += toolStripButtonSaveFileAs_KMK_Click;
+            // 
+            // statusStripMain_KMK
+            // 
+            statusStripMain_KMK.Items.AddRange(new ToolStripItem[] { toolStripStatusLabelInfo_KMK });
+            statusStripMain_KMK.Location = new Point(0, 428);
+            statusStripMain_KMK.Name = "statusStripMain_KMK";
+            statusStripMain_KMK.Size = new Size(800, 22);
+            statusStripMain_KMK.TabIndex = 2;
+            statusStripMain_KMK.Text = "statusStrip1";
+            // 
+            // toolStripStatusLabelInfo_KMK
+            // 
+            toolStripStatusLabelInfo_KMK.Name = "toolStripStatusLabelInfo_KMK";
+            toolStripStatusLabelInfo_KMK.Size = new Size(118, 17);
+            toolStripStatusLabelInfo_KMK.Text = "toolStripStatusLabel1";
             // 
             // FormMain_KMK
             // 
@@ -174,6 +216,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
             Controls.Add(dataGridViewComputers_KMK);
+            Controls.Add(statusStripMain_KMK);
             Controls.Add(toolStripMain_KMK);
             Name = "FormMain_KMK";
             Text = "Form1";
@@ -181,6 +224,8 @@
             ((System.ComponentModel.ISupportInitialize)dataGridViewComputers_KMK).EndInit();
             toolStripMain_KMK.ResumeLayout(false);
             toolStripMain_KMK.PerformLayout();
+            statusStripMain_KMK.ResumeLayout(false);
+            statusStripMain_KMK.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -200,5 +245,9 @@
         private ToolStripButton toolStripButtonEditComputer_KMK;
         private ToolStripButton toolStripButtonDeleteComputer_KMK;
         private ToolStripSeparator toolStripSeparator1;
+        private ToolStripButton toolStripButtonSaveFile_KMK;
+        private ToolStripButton toolStripButtonSaveFileAs_KMK;
+        private StatusStrip statusStripMain_KMK;
+        private ToolStripStatusLabel toolStripStatusLabelInfo_KMK;
     }
 }

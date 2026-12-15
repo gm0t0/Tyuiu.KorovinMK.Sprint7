@@ -1,13 +1,16 @@
-﻿using System;
+﻿
+using System.Globalization;
+using System.Text;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Tyuiu.KorovinMK.Sprint7.Project.V12.Lib;
 namespace Tyuiu.KorovinMK.Sprint7.Project.V12.Test
 {
-    
+
     [TestClass]
-    
+
     public sealed class DataServiceTest
     {
         private string CreateTempCsv(params string[] lines)
@@ -151,7 +154,7 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12.Test
         [TestMethod]
 
         public void GetComputerError_ValidComputer_ReturnsNull()
-        { 
+        {
             var ds = new DataService();
 
             string? error = ds.GetComputerError(CreateValidComputer());
@@ -192,6 +195,231 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12.Test
             Assert.IsNotNull(error);
         }
 
+        [TestMethod]
+        public void SaveComputers_WritesHeaderAndOneLinePerComputer()
+        {
+            string path = Path.GetTempFileName();
+            try
+            {
+                var ds = new DataService();
+                ds.SaveComputers(path, new List<Computer> { CreateValidComputer() });
+
+                string[] lines = File.ReadAllLines(path, Encoding.UTF8);
+
+                Assert.AreEqual(2, lines.Length);
+                Assert.AreEqual("firm;cpu;ghz;ram;hdd;date;dealer", lines[0]);
+                Assert.AreEqual("ASUS;Intel i7;4.1;32;1000;2024-01-21;DNS", lines[1]);
+            }
+            finally
+            {
+                File.Delete(path);
+            }
+        }
+        [TestMethod]
+        public void SaveAndLoad_Computers_ReturnsSameData()
+        {
+            string path = Path.GetTempFileName();
+            try
+            {
+                var ds = new DataService();
+                var source = new List<Computer>
+                {
+                    CreateValidComputer(),
+                    new Computer
+                    {
+                        Firm = "Dell", Cpu = "Intel i3", Ghz = 2.9, Ram = 8, Hdd = 256,
+                        ReleaseDate = new DateTime(2021, 6, 17), Dealer = "Citilink"
+                    }
+                };
+
+                ds.SaveComputers(path, source);
+                List<Computer> loaded = ds.LoadComputers(path);
+
+                Assert.AreEqual(2, loaded.Count);
+                for (int i = 0; i < source.Count; i++)
+                {
+                    Assert.AreEqual(source[i].Firm, loaded[i].Firm);
+                    Assert.AreEqual(source[i].Cpu, loaded[i].Cpu);
+                    Assert.AreEqual(source[i].Ghz, loaded[i].Ghz, 0.001);
+                    Assert.AreEqual(source[i].Ram, loaded[i].Ram);
+                    Assert.AreEqual(source[i].Hdd, loaded[i].Hdd);
+                    Assert.AreEqual(source[i].ReleaseDate, loaded[i].ReleaseDate);
+                    Assert.AreEqual(source[i].Dealer, loaded[i].Dealer);
+                }
+            }
+            finally
+            {
+                File.Delete(path);
+            }
+        }
+        [TestMethod]
+        public void SaveComputers_EmptyList_WritesOnlyHeader()
+        {
+            string path = Path.GetTempFileName();
+            try
+            {
+                var ds = new DataService();
+                ds.SaveComputers(path, new List<Computer>());
+
+                string[] lines = File.ReadAllLines(path, Encoding.UTF8);
+                Assert.AreEqual(1, lines.Length);
+                Assert.AreEqual(0, ds.LoadComputers(path).Count);
+            }
+            finally
+            {
+                File.Delete(path);
+            }
+
+
 
         }
+        [TestMethod]
+        public void SaveComputers_SemicolonInText_IsReplacedByComma()
+        {
+            string path = Path.GetTempFileName();
+            try
+            {
+                var ds = new DataService();
+                Computer c = CreateValidComputer();
+                c.Firm = "A;B";
+
+                ds.SaveComputers(path, new List<Computer> { c });
+
+                string[] lines = File.ReadAllLines(path, Encoding.UTF8);
+                Assert.IsTrue(lines[1].StartsWith("A,B;"));
+                Assert.AreEqual(1, ds.LoadComputers(path).Count);
+            }
+            finally
+            {
+                File.Delete(path);
+            }
+        }
+        [TestMethod]
+        public void SaveComputers_RussianCulture_StillUsesDotInNumbers()
+        {
+            CultureInfo oldCulture = CultureInfo.CurrentCulture;
+            string path = Path.GetTempFileName();
+            try
+            {
+                CultureInfo.CurrentCulture = new CultureInfo("ru-RU");
+
+                var ds = new DataService();
+                ds.SaveComputers(path, new List<Computer> { CreateValidComputer() });
+
+                string[] lines = File.ReadAllLines(path, Encoding.UTF8);
+                Assert.IsTrue(lines[1].Contains("4.1"));
+                Assert.IsFalse(lines[1].Contains("4,1"));
+            }
+            finally
+            {
+                CultureInfo.CurrentCulture = oldCulture;
+                File.Delete(path);
+            }
+        }
+        [TestMethod]
+        public void Sort_ByRamAscending_ReturnsSortedList()
+        {
+            var ds = new DataService();
+
+            List<Computer> computers = new List<Computer>
+            {
+                CreateValidComputer(),
+                new Computer
+                {
+                    Firm = "Acer",
+                    Cpu = "Intel i5",
+                    Ghz = 2.8,
+                    Ram = 8,
+                    Hdd = 256,
+                    ReleaseDate = new DateTime(2022, 3, 15),
+                    Dealer = "MVideo"
+                },
+                new Computer
+                {
+                    Firm = "MSI",
+                    Cpu = "AMD Ryzen 5",
+                    Ghz = 3.6,
+                    Ram = 16,
+                    Hdd = 512,
+                    ReleaseDate = new DateTime(2023, 5, 10),
+                    Dealer = "Citilink"
+                }
+            };
+
+            List<Computer> result = ds.Sort(computers, "Ram", true);
+
+            Assert.AreEqual(8, result[0].Ram);
+            Assert.AreEqual(16, result[1].Ram);
+            Assert.AreEqual(32, result[2].Ram);
+        }
+        [TestMethod]
+        public void Sort_ByRamDescending_ReturnsSortedList()
+        {
+            var ds = new DataService();
+
+            List<Computer> computers = new List<Computer>
+            {
+                CreateValidComputer(),
+                new Computer
+                {
+                    Firm = "Acer",
+                    Cpu = "Intel i5",
+                    Ghz = 2.8,
+                    Ram = 8,
+                    Hdd = 256,
+                    ReleaseDate = new DateTime(2022, 3, 15),
+                    Dealer = "MVideo"
+                },
+                new Computer
+                {
+                    Firm = "MSI",
+                    Cpu = "AMD Ryzen 5",
+                    Ghz = 3.6,
+                    Ram = 16,
+                    Hdd = 512,
+                    ReleaseDate = new DateTime(2023, 5, 10),
+                    Dealer = "Citilink"
+                }
+            };
+
+            List<Computer> result = ds.Sort(computers, "Ram", false);
+
+            Assert.AreEqual(32, result[0].Ram);
+            Assert.AreEqual(16, result[1].Ram);
+            Assert.AreEqual(8, result[2].Ram);
+        }
+        [TestMethod]
+        public void Sort_ByFirmAscending_ReturnsSortedList()
+        {
+            var ds = new DataService();
+
+            List<Computer> computers = new List<Computer>
+            {
+                CreateValidComputer(),
+                new Computer { Firm = "Acer", Ram = 8 },
+                new Computer { Firm = "MSI", Ram = 16 }
+            };
+
+            List<Computer> result = ds.Sort(computers, "Firm", true);
+
+            Assert.AreEqual("Acer", result[0].Firm);
+            Assert.AreEqual("ASUS", result[1].Firm);
+            Assert.AreEqual("MSI", result[2].Firm);
+        }
+        [TestMethod]
+        public void Sort_InvalidColumn_ThrowsArgumentException()
+        {
+            var ds = new DataService();
+
+            List<Computer> computers = new List<Computer>
+            {
+                CreateValidComputer()
+            };
+
+            Assert.ThrowsExactly<ArgumentException>(
+                () => ds.Sort(computers, "Color", true)
+            );
+        }
+    }
 }
+
