@@ -19,6 +19,17 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12.Test
             File.WriteAllLines(path, lines);
             return path;
         }
+        private List<Computer> CreateSample()
+        {
+            return new List<Computer>
+        {
+            new Computer { Firm = "Lenovo", Cpu = "Intel i5",    Ghz = 3.2, Ram = 16, Hdd = 512,  ReleaseDate = new DateTime(2023, 3, 12),  Dealer = "DNS" },
+            new Computer { Firm = "HP",     Cpu = "AMD Ryzen 5", Ghz = 3.6, Ram = 8,  Hdd = 1000, ReleaseDate = new DateTime(2022, 9, 5),   Dealer = "Citilink" },
+            new Computer { Firm = "ASUS",   Cpu = "Intel i7",    Ghz = 4.1, Ram = 32, Hdd = 1000, ReleaseDate = new DateTime(2024, 1, 21),  Dealer = "DNS" },
+            new Computer { Firm = "Dell",   Cpu = "Intel i3",    Ghz = 2.9, Ram = 8,  Hdd = 256,  ReleaseDate = new DateTime(2021, 6, 17),  Dealer = "Citilink" },
+            new Computer { Firm = "Acer",   Cpu = "AMD Ryzen 7", Ghz = 3.8, Ram = 16, Hdd = 512,  ReleaseDate = new DateTime(2023, 11, 30), Dealer = "DNS" }
+        };
+        }
         private Computer CreateValidComputer()
         {
             return new Computer
@@ -389,22 +400,14 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12.Test
             Assert.AreEqual(8, result[2].Ram);
         }
         [TestMethod]
-        public void Sort_ByFirmAscending_ReturnsSortedList()
+        public void GetFirmNames_ReturnsUniqueSortedNames()
         {
-            var ds = new DataService();
+            var list = CreateSample();
+            list.Add(new Computer { Firm = "HP", Cpu = "x", Ghz = 1, Ram = 1, Hdd = 1 });   // повтор
 
-            List<Computer> computers = new List<Computer>
-            {
-                CreateValidComputer(),
-                new Computer { Firm = "Acer", Ram = 8 },
-                new Computer { Firm = "MSI", Ram = 16 }
-            };
+            var names = new DataService().GetFirmNames(list);
 
-            List<Computer> result = ds.Sort(computers, "Firm", true);
-
-            Assert.AreEqual("Acer", result[0].Firm);
-            Assert.AreEqual("ASUS", result[1].Firm);
-            Assert.AreEqual("MSI", result[2].Firm);
+            CollectionAssert.AreEqual(new List<string> { "Acer", "ASUS", "Dell", "HP", "Lenovo" }, names);
         }
         [TestMethod]
         public void Sort_InvalidColumn_ThrowsArgumentException()

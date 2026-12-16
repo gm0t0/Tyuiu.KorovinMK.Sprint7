@@ -177,7 +177,7 @@
             // 
             // buttonOk_KMK
             // 
-            buttonOk_KMK.Location = new Point(41, 194);
+            buttonOk_KMK.Location = new Point(20, 194);
             buttonOk_KMK.Name = "buttonOk_KMK";
             buttonOk_KMK.Size = new Size(56, 23);
             buttonOk_KMK.TabIndex = 14;
@@ -201,7 +201,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = buttonCancel_KMK;
-            ClientSize = new Size(448, 380);
+            ClientSize = new Size(222, 236);
             Controls.Add(buttonCancel_KMK);
             Controls.Add(buttonOk_KMK);
             Controls.Add(textBoxDealer_KMK);

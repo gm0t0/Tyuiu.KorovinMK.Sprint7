@@ -9,10 +9,26 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12
         private readonly DataService dataService_KMK = new DataService();
         private List<Computer> allComputers_KMK = new List<Computer>();
         private string computersPath_KMK = Path.Combine(Application.StartupPath, "computers.csv");
+        // Имена свойств класса Computer, в том же порядке, что пункты в comboBoxSortColumn_KMK
+        private readonly string[] sortColumns_KMK = { "Firm", "Cpu", "Ghz", "Ram", "Hdd", "ReleaseDate", "Dealer" };
+
+        // true, пока мы сами меняем элементы из кода (чтобы они не запускали пересчёт каждый раз)
+        private bool isUpdating_KMK = false;
         public FormMain_KMK()
         {
             InitializeComponent();
+            textBoxSearchFirm_KMK.TextChanged += Filters_Changed;
+            comboBoxFilterFirm_KMK.SelectedIndexChanged += Filters_Changed;
+
+            numericUpDownRamMin_KMK.ValueChanged += Filters_Changed;
+            numericUpDownRamMax_KMK.ValueChanged += Filters_Changed;
+
+            comboBoxSortColumn_KMK.SelectedIndexChanged += Filters_Changed;
+
+            radioButtonSortAsc_KMK.CheckedChanged += Filters_Changed;
+            radioButtonSortDesc_KMK.CheckedChanged += Filters_Changed;
         }
+
         private void ShowComputers(List<Computer> list)
         {
             dataGridViewComputers_KMK.AutoGenerateColumns = false;
@@ -25,7 +41,8 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12
             {
                 allComputers_KMK = dataService_KMK.LoadComputers(path);
                 computersPath_KMK = path;
-                ShowComputers(allComputers_KMK);
+                UpdateFirmFilterCombo();
+                RefreshView();
             }
             catch (UnauthorizedAccessException ex)
             {
@@ -50,9 +67,141 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12
 
         private void FormMain_KMK_Load(object sender, EventArgs e)
         {
+            isUpdating_KMK = true;
 
+            comboBoxSortColumn_KMK.Items.Clear();
 
+            comboBoxSortColumn_KMK.Items.AddRange(new object[]
+            {
+                "Фирма",
+                "Процессор",
+                "Частота",
+                "ОЗУ",
+                "HDD",
+                "Дата выпуска",
+                "Реализатор"
+            });
+
+            comboBoxSortColumn_KMK.SelectedIndex = 0;
+
+            radioButtonSortAsc_KMK.Checked = true;
+
+            numericUpDownRamMin_KMK.Minimum = 0;
+            numericUpDownRamMin_KMK.Maximum = 1024;
+            numericUpDownRamMin_KMK.Value = 0;
+
+            numericUpDownRamMax_KMK.Minimum = 0;
+            numericUpDownRamMax_KMK.Maximum = 1024;
+            numericUpDownRamMax_KMK.Value = 1024;
+
+            isUpdating_KMK = false;
+
+            UpdateFirmFilterCombo();
+
+            RefreshView();
         }
+        private void UpdateFirmFilterCombo()
+        {
+            string selectedFirm =
+                comboBoxFilterFirm_KMK.SelectedItem?.ToString() ?? "Все фирмы";
+
+            isUpdating_KMK = true;
+
+            comboBoxFilterFirm_KMK.Items.Clear();
+
+            comboBoxFilterFirm_KMK.Items.Add("Все фирмы");
+
+            List<string> firms = dataService_KMK.GetFirmNames(allComputers_KMK);
+
+            foreach (string firm in firms)
+            {
+                comboBoxFilterFirm_KMK.Items.Add(firm);
+            }
+
+            if (comboBoxFilterFirm_KMK.Items.Contains(selectedFirm))
+            {
+                comboBoxFilterFirm_KMK.SelectedItem = selectedFirm;
+            }
+            else
+            {
+                comboBoxFilterFirm_KMK.SelectedIndex = 0;
+            }
+
+            isUpdating_KMK = false;
+        }
+
+        private void RefreshView()
+        {
+            if (isUpdating_KMK)
+                return;
+
+
+            List<Computer> result = new List<Computer>(allComputers_KMK);
+
+            // Поиск по фирме
+            string searchText = textBoxSearchFirm_KMK.Text.Trim();
+
+            if (!string.IsNullOrWhiteSpace(searchText))
+            {
+                result = dataService_KMK.Search(result, searchText);
+            }
+
+            int ramMin = (int)numericUpDownRamMin_KMK.Value;
+            int ramMax = (int)numericUpDownRamMax_KMK.Value;
+
+            if (ramMin > ramMax)
+            {
+                MessageBox.Show("Минимальное значение ОЗУ не может быть больше максимального.");
+                return;
+            }
+
+            // Фильтрация
+            string selectedFirm = comboBoxFilterFirm_KMK.Text;
+
+            if (selectedFirm == "Все фирмы")
+            {
+                List<Computer> filtered = new List<Computer>();
+
+                foreach (string firm in dataService_KMK.GetFirmNames(result))
+                {
+                    filtered.AddRange(
+                        dataService_KMK.Filter(result, firm, ramMin, ramMax)
+                    );
+                }
+
+                result = filtered;
+            }
+            else if (!string.IsNullOrWhiteSpace(selectedFirm))
+            {
+                result = dataService_KMK.Filter(
+                    result,
+                    selectedFirm,
+                    ramMin,
+                    ramMax
+                );
+            }
+
+            // Сортировка
+            if (comboBoxSortColumn_KMK.SelectedIndex >= 0)
+            {
+                string column = sortColumns_KMK[comboBoxSortColumn_KMK.SelectedIndex];
+
+                bool ascending = radioButtonSortAsc_KMK.Checked;
+
+                result = dataService_KMK.Sort(result, column, ascending);
+            }
+
+            ShowComputers(result);
+
+            toolStripStatusLabelInfo_KMK.Text =
+                "Найдено компьютеров: " + result.Count;
+        }
+
+        private void Filters_Changed(object sender, EventArgs e)
+        {
+            RefreshView();
+        }
+
 
         private void toolStripMain_KMK_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
@@ -84,10 +233,10 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12
                 if (form.ShowDialog() == DialogResult.OK)
                 {
                     allComputers_KMK.Add(form.Result);
-                    ShowComputers(allComputers_KMK);
+                    UpdateFirmFilterCombo();
+                    RefreshView();
                 }
             }
-
         }
 
         private void toolStripButtonEditComputer_KMK_Click(object sender, EventArgs e)
@@ -112,7 +261,8 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12
                     selected.Hdd = r.Hdd;
                     selected.ReleaseDate = r.ReleaseDate;
                     selected.Dealer = r.Dealer;
-                    ShowComputers(allComputers_KMK);
+                    UpdateFirmFilterCombo();
+                    RefreshView();
                 }
 
             }
@@ -138,7 +288,8 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12
             if (answer == DialogResult.Yes)
             {
                 allComputers_KMK.Remove(selected);
-                ShowComputers(allComputers_KMK);
+                UpdateFirmFilterCombo();
+                RefreshView();
             }
 
         }
@@ -184,6 +335,33 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12
                     SaveComputersToFile(dialog.FileName);
                 }
             }
+        }
+
+        private void toolStripStatusLabelInfo_KMK_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void buttonResetFilter_KMK_Click(object sender, EventArgs e)
+        {
+            isUpdating_KMK = true;
+
+            textBoxSearchFirm_KMK.Clear();
+
+            comboBoxFilterFirm_KMK.SelectedIndex = 0;
+
+            numericUpDownRamMin_KMK.Value = 0;
+            numericUpDownRamMax_KMK.Value = 1024;
+
+            comboBoxSortColumn_KMK.SelectedIndex = 0;
+
+            radioButtonSortAsc_KMK.Checked = true;
+
+            isUpdating_KMK = false;
+
+            RefreshView();
+
+            toolStripStatusLabelInfo_KMK.Text = "Фильтры сброшены";
         }
     }
 }

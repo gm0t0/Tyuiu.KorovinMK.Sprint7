@@ -148,5 +148,14 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12.Lib
                 ? list.OrderBy(key).ToList()
                 : list.OrderByDescending(key).ToList();
         }
+        public List<string> GetFirmNames(List<Computer> list)
+        {
+            return list.Select(c => c.Firm)
+                       .Where(f => !string.IsNullOrWhiteSpace(f))
+                       .Distinct()
+                       .OrderBy(f => f)
+                       .ToList();
+        }
     }
 }
+
