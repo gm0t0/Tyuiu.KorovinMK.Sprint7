@@ -423,6 +423,23 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12.Test
                 () => ds.Sort(computers, "Color", true)
             );
         }
+        [TestMethod]
+        public void GetRamHistogram_CountsEachSize()
+        {
+            var h = new DataService().GetRamHistogram(CreateSample());
+
+            Assert.AreEqual(3, h.Count);
+            Assert.AreEqual(2, h[8]);
+            Assert.AreEqual(2, h[16]);
+            Assert.AreEqual(1, h[32]);
+        }
+        [TestMethod]
+        public void GetRamHistogram_EmptyList_ReturnsEmptyDictionary()
+        {
+            var h = new DataService().GetRamHistogram(new List<Computer>());
+
+            Assert.AreEqual(0, h.Count);
+        }
     }
 }
 

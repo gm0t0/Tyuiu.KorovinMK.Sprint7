@@ -156,6 +156,20 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12.Lib
                        .OrderBy(f => f)
                        .ToList();
         }
+        public SortedDictionary<int, int> GetRamHistogram(List<Computer> list)
+        {
+            var result = new SortedDictionary<int, int>();
+
+            foreach (Computer c in list)
+            {
+                if (result.ContainsKey(c.Ram))
+                    result[c.Ram] = result[c.Ram] + 1;
+                else
+                    result[c.Ram] = 1;
+            }
+
+            return result;
+        }
     }
 }
 
