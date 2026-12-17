@@ -28,8 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMain_KMK));
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             dataGridViewComputers_KMK = new DataGridView();
             ColumnFirm_KMK = new DataGridViewTextBoxColumn();
             ColumnCpu_KMK = new DataGridViewTextBoxColumn();
@@ -46,32 +49,38 @@
             toolStripButtonDeleteComputer_KMK = new ToolStripButton();
             toolStripButtonSaveFile_KMK = new ToolStripButton();
             toolStripButtonSaveFileAs_KMK = new ToolStripButton();
+            toolStripButtonShowHelp_KMK = new ToolStripButton();
+            toolStripButtonInfoAutor_KMK = new ToolStripButton();
             panelSidebar_KMK = new Panel();
+            groupBoxSearch_KMK = new GroupBox();
             groupBoxSort_KMK = new GroupBox();
             radioButtonSortDesc_KMK = new RadioButton();
             radioButtonSortAsc_KMK = new RadioButton();
             comboBoxSortColumn_KMK = new ComboBox();
             labelSortColumn_KMK = new Label();
-            groupBoxSearch_KMK = new GroupBox();
             buttonResetFilter_KMK = new Button();
             numericUpDownRamMax_KMK = new NumericUpDown();
             numericUpDownRamMin_KMK = new NumericUpDown();
             labelRamRange_KMK = new Label();
+            comboBoxFilterFirm_KMK = new ComboBox();
+            labelFilterFirm_KMK = new Label();
             textBoxSearchFirm_KMK = new TextBox();
             labelSearchFirm_KMK = new Label();
             statusStripMain_KMK = new StatusStrip();
             toolStripStatusLabelInfo_KMK = new ToolStripStatusLabel();
             toolStripStatusLabelCount_KMK = new ToolStripStatusLabel();
-            labelFilterFirm_KMK = new Label();
-            comboBoxFilterFirm_KMK = new ComboBox();
+            chartRamStats_KMK = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            panelChart_KMK = new Panel();
             ((System.ComponentModel.ISupportInitialize)dataGridViewComputers_KMK).BeginInit();
             toolStripMain_KMK.SuspendLayout();
             panelSidebar_KMK.SuspendLayout();
-            groupBoxSort_KMK.SuspendLayout();
             groupBoxSearch_KMK.SuspendLayout();
+            groupBoxSort_KMK.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDownRamMax_KMK).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDownRamMin_KMK).BeginInit();
             statusStripMain_KMK.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)chartRamStats_KMK).BeginInit();
+            panelChart_KMK.SuspendLayout();
             SuspendLayout();
             // 
             // dataGridViewComputers_KMK
@@ -89,7 +98,7 @@
             dataGridViewComputers_KMK.RowHeadersVisible = false;
             dataGridViewComputers_KMK.ScrollBars = ScrollBars.Vertical;
             dataGridViewComputers_KMK.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridViewComputers_KMK.Size = new Size(633, 229);
+            dataGridViewComputers_KMK.Size = new Size(659, 245);
             dataGridViewComputers_KMK.TabIndex = 0;
             dataGridViewComputers_KMK.CellContentClick += dataGridViewComputers_KMK_CellContentClick;
             // 
@@ -131,8 +140,8 @@
             // ColumnReleaseDate_KMK
             // 
             ColumnReleaseDate_KMK.DataPropertyName = "ReleaseDate";
-            dataGridViewCellStyle2.Format = "yyyy-MM-dd";
-            ColumnReleaseDate_KMK.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.Format = "yyyy-MM-dd";
+            ColumnReleaseDate_KMK.DefaultCellStyle = dataGridViewCellStyle1;
             ColumnReleaseDate_KMK.HeaderText = "Дата";
             ColumnReleaseDate_KMK.Name = "ColumnReleaseDate_KMK";
             ColumnReleaseDate_KMK.ReadOnly = true;
@@ -146,10 +155,10 @@
             // 
             // toolStripMain_KMK
             // 
-            toolStripMain_KMK.Items.AddRange(new ToolStripItem[] { toolStripButtonOpenFile_KMK, toolStripSeparator1, toolStripButtonAddComputer_KMK, toolStripButtonEditComputer_KMK, toolStripButtonDeleteComputer_KMK, toolStripButtonSaveFile_KMK, toolStripButtonSaveFileAs_KMK });
+            toolStripMain_KMK.Items.AddRange(new ToolStripItem[] { toolStripButtonOpenFile_KMK, toolStripSeparator1, toolStripButtonAddComputer_KMK, toolStripButtonEditComputer_KMK, toolStripButtonDeleteComputer_KMK, toolStripButtonSaveFile_KMK, toolStripButtonSaveFileAs_KMK, toolStripButtonShowHelp_KMK, toolStripButtonInfoAutor_KMK });
             toolStripMain_KMK.Location = new Point(0, 0);
             toolStripMain_KMK.Name = "toolStripMain_KMK";
-            toolStripMain_KMK.Size = new Size(785, 25);
+            toolStripMain_KMK.Size = new Size(962, 25);
             toolStripMain_KMK.TabIndex = 1;
             toolStripMain_KMK.Text = "toolStrip1";
             toolStripMain_KMK.ItemClicked += toolStripMain_KMK_ItemClicked;
@@ -225,15 +234,55 @@
             toolStripButtonSaveFileAs_KMK.ToolTipText = "Сохранить данные в новый файл CSV";
             toolStripButtonSaveFileAs_KMK.Click += toolStripButtonSaveFileAs_KMK_Click;
             // 
+            // toolStripButtonShowHelp_KMK
+            // 
+            toolStripButtonShowHelp_KMK.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            toolStripButtonShowHelp_KMK.Image = (Image)resources.GetObject("toolStripButtonShowHelp_KMK.Image");
+            toolStripButtonShowHelp_KMK.ImageTransparentColor = Color.Magenta;
+            toolStripButtonShowHelp_KMK.Margin = new Padding(370, 1, 0, 2);
+            toolStripButtonShowHelp_KMK.Name = "toolStripButtonShowHelp_KMK";
+            toolStripButtonShowHelp_KMK.Size = new Size(80, 22);
+            toolStripButtonShowHelp_KMK.Text = "Руководство";
+            toolStripButtonShowHelp_KMK.ToolTipText = "Открыть краткое руководство пользования программой";
+            toolStripButtonShowHelp_KMK.Click += toolStripButtonShowHelp_KMK_Click;
+            // 
+            // toolStripButtonInfoAutor_KMK
+            // 
+            toolStripButtonInfoAutor_KMK.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            toolStripButtonInfoAutor_KMK.Image = (Image)resources.GetObject("toolStripButtonInfoAutor_KMK.Image");
+            toolStripButtonInfoAutor_KMK.ImageTransparentColor = Color.Magenta;
+            toolStripButtonInfoAutor_KMK.Name = "toolStripButtonInfoAutor_KMK";
+            toolStripButtonInfoAutor_KMK.Size = new Size(86, 19);
+            toolStripButtonInfoAutor_KMK.Text = "О программе";
+            toolStripButtonInfoAutor_KMK.ToolTipText = "Сведения о программе и авторе";
+            toolStripButtonInfoAutor_KMK.Click += toolStripButtonInfoAutor_KMK_Click;
+            // 
             // panelSidebar_KMK
             // 
             panelSidebar_KMK.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
-            panelSidebar_KMK.Controls.Add(groupBoxSort_KMK);
             panelSidebar_KMK.Controls.Add(groupBoxSearch_KMK);
-            panelSidebar_KMK.Location = new Point(634, 25);
+            panelSidebar_KMK.Location = new Point(665, 25);
             panelSidebar_KMK.Name = "panelSidebar_KMK";
-            panelSidebar_KMK.Size = new Size(151, 527);
+            panelSidebar_KMK.Size = new Size(297, 245);
             panelSidebar_KMK.TabIndex = 3;
+            // 
+            // groupBoxSearch_KMK
+            // 
+            groupBoxSearch_KMK.Controls.Add(groupBoxSort_KMK);
+            groupBoxSearch_KMK.Controls.Add(buttonResetFilter_KMK);
+            groupBoxSearch_KMK.Controls.Add(numericUpDownRamMax_KMK);
+            groupBoxSearch_KMK.Controls.Add(numericUpDownRamMin_KMK);
+            groupBoxSearch_KMK.Controls.Add(labelRamRange_KMK);
+            groupBoxSearch_KMK.Controls.Add(comboBoxFilterFirm_KMK);
+            groupBoxSearch_KMK.Controls.Add(labelFilterFirm_KMK);
+            groupBoxSearch_KMK.Controls.Add(textBoxSearchFirm_KMK);
+            groupBoxSearch_KMK.Controls.Add(labelSearchFirm_KMK);
+            groupBoxSearch_KMK.Location = new Point(3, 0);
+            groupBoxSearch_KMK.Name = "groupBoxSearch_KMK";
+            groupBoxSearch_KMK.Size = new Size(291, 229);
+            groupBoxSearch_KMK.TabIndex = 0;
+            groupBoxSearch_KMK.TabStop = false;
+            groupBoxSearch_KMK.Text = "Поиск и фильтр";
             // 
             // groupBoxSort_KMK
             // 
@@ -241,7 +290,7 @@
             groupBoxSort_KMK.Controls.Add(radioButtonSortAsc_KMK);
             groupBoxSort_KMK.Controls.Add(comboBoxSortColumn_KMK);
             groupBoxSort_KMK.Controls.Add(labelSortColumn_KMK);
-            groupBoxSort_KMK.Location = new Point(3, 235);
+            groupBoxSort_KMK.Location = new Point(143, 22);
             groupBoxSort_KMK.Name = "groupBoxSort_KMK";
             groupBoxSort_KMK.Size = new Size(139, 136);
             groupBoxSort_KMK.TabIndex = 1;
@@ -289,26 +338,9 @@
             labelSortColumn_KMK.TabIndex = 0;
             labelSortColumn_KMK.Text = "Сортировать по";
             // 
-            // groupBoxSearch_KMK
-            // 
-            groupBoxSearch_KMK.Controls.Add(buttonResetFilter_KMK);
-            groupBoxSearch_KMK.Controls.Add(numericUpDownRamMax_KMK);
-            groupBoxSearch_KMK.Controls.Add(numericUpDownRamMin_KMK);
-            groupBoxSearch_KMK.Controls.Add(labelRamRange_KMK);
-            groupBoxSearch_KMK.Controls.Add(comboBoxFilterFirm_KMK);
-            groupBoxSearch_KMK.Controls.Add(labelFilterFirm_KMK);
-            groupBoxSearch_KMK.Controls.Add(textBoxSearchFirm_KMK);
-            groupBoxSearch_KMK.Controls.Add(labelSearchFirm_KMK);
-            groupBoxSearch_KMK.Location = new Point(3, 0);
-            groupBoxSearch_KMK.Name = "groupBoxSearch_KMK";
-            groupBoxSearch_KMK.Size = new Size(139, 229);
-            groupBoxSearch_KMK.TabIndex = 0;
-            groupBoxSearch_KMK.TabStop = false;
-            groupBoxSearch_KMK.Text = "Поиск и фильтр";
-            // 
             // buttonResetFilter_KMK
             // 
-            buttonResetFilter_KMK.Location = new Point(51, 194);
+            buttonResetFilter_KMK.Location = new Point(207, 165);
             buttonResetFilter_KMK.Name = "buttonResetFilter_KMK";
             buttonResetFilter_KMK.Size = new Size(75, 23);
             buttonResetFilter_KMK.TabIndex = 7;
@@ -342,12 +374,31 @@
             labelRamRange_KMK.TabIndex = 4;
             labelRamRange_KMK.Text = "ОЗУ, ГБ (от и до)";
             // 
+            // comboBoxFilterFirm_KMK
+            // 
+            comboBoxFilterFirm_KMK.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            comboBoxFilterFirm_KMK.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxFilterFirm_KMK.FormattingEnabled = true;
+            comboBoxFilterFirm_KMK.Location = new Point(6, 92);
+            comboBoxFilterFirm_KMK.Name = "comboBoxFilterFirm_KMK";
+            comboBoxFilterFirm_KMK.Size = new Size(122, 23);
+            comboBoxFilterFirm_KMK.TabIndex = 3;
+            // 
+            // labelFilterFirm_KMK
+            // 
+            labelFilterFirm_KMK.AutoSize = true;
+            labelFilterFirm_KMK.Location = new Point(2, 74);
+            labelFilterFirm_KMK.Name = "labelFilterFirm_KMK";
+            labelFilterFirm_KMK.Size = new Size(45, 15);
+            labelFilterFirm_KMK.TabIndex = 2;
+            labelFilterFirm_KMK.Text = "Фирма";
+            // 
             // textBoxSearchFirm_KMK
             // 
             textBoxSearchFirm_KMK.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             textBoxSearchFirm_KMK.Location = new Point(6, 48);
             textBoxSearchFirm_KMK.Name = "textBoxSearchFirm_KMK";
-            textBoxSearchFirm_KMK.Size = new Size(120, 23);
+            textBoxSearchFirm_KMK.Size = new Size(122, 23);
             textBoxSearchFirm_KMK.TabIndex = 1;
             // 
             // labelSearchFirm_KMK
@@ -362,16 +413,17 @@
             // statusStripMain_KMK
             // 
             statusStripMain_KMK.Items.AddRange(new ToolStripItem[] { toolStripStatusLabelInfo_KMK, toolStripStatusLabelCount_KMK });
-            statusStripMain_KMK.Location = new Point(0, 530);
+            statusStripMain_KMK.Location = new Point(0, 546);
             statusStripMain_KMK.Name = "statusStripMain_KMK";
-            statusStripMain_KMK.Size = new Size(785, 22);
+            statusStripMain_KMK.Size = new Size(962, 22);
             statusStripMain_KMK.TabIndex = 4;
             statusStripMain_KMK.Text = "statusStrip1";
+            statusStripMain_KMK.ItemClicked += statusStripMain_KMK_ItemClicked;
             // 
             // toolStripStatusLabelInfo_KMK
             // 
             toolStripStatusLabelInfo_KMK.Name = "toolStripStatusLabelInfo_KMK";
-            toolStripStatusLabelInfo_KMK.Size = new Size(652, 17);
+            toolStripStatusLabelInfo_KMK.Size = new Size(829, 17);
             toolStripStatusLabelInfo_KMK.Spring = true;
             toolStripStatusLabelInfo_KMK.Text = "Готов к работе";
             toolStripStatusLabelInfo_KMK.TextAlign = ContentAlignment.MiddleLeft;
@@ -383,30 +435,40 @@
             toolStripStatusLabelCount_KMK.Size = new Size(118, 17);
             toolStripStatusLabelCount_KMK.Text = "toolStripStatusLabel1";
             // 
-            // labelFilterFirm_KMK
+            // chartRamStats_KMK
             // 
-            labelFilterFirm_KMK.AutoSize = true;
-            labelFilterFirm_KMK.Location = new Point(2, 74);
-            labelFilterFirm_KMK.Name = "labelFilterFirm_KMK";
-            labelFilterFirm_KMK.Size = new Size(45, 15);
-            labelFilterFirm_KMK.TabIndex = 2;
-            labelFilterFirm_KMK.Text = "Фирма";
+            chartArea1.AlignmentOrientation = System.Windows.Forms.DataVisualization.Charting.AreaAlignmentOrientations.Horizontal;
+            chartArea1.Name = "ChartArea1";
+            chartRamStats_KMK.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            chartRamStats_KMK.Legends.Add(legend1);
+            chartRamStats_KMK.Location = new Point(3, 0);
+            chartRamStats_KMK.Name = "chartRamStats_KMK";
+            series1.ChartArea = "ChartArea1";
+            series1.Legend = "Legend1";
+            series1.Name = "Series1";
+            chartRamStats_KMK.Series.Add(series1);
+            chartRamStats_KMK.Size = new Size(956, 250);
+            chartRamStats_KMK.TabIndex = 5;
+            chartRamStats_KMK.Text = "chart1";
+            chartRamStats_KMK.Click += chartRamStats_KMK_Click;
             // 
-            // comboBoxFilterFirm_KMK
+            // panelChart_KMK
             // 
-            comboBoxFilterFirm_KMK.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            comboBoxFilterFirm_KMK.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboBoxFilterFirm_KMK.FormattingEnabled = true;
-            comboBoxFilterFirm_KMK.Location = new Point(6, 92);
-            comboBoxFilterFirm_KMK.Name = "comboBoxFilterFirm_KMK";
-            comboBoxFilterFirm_KMK.Size = new Size(120, 23);
-            comboBoxFilterFirm_KMK.TabIndex = 3;
+            panelChart_KMK.Controls.Add(chartRamStats_KMK);
+            panelChart_KMK.Dock = DockStyle.Bottom;
+            panelChart_KMK.Location = new Point(0, 286);
+            panelChart_KMK.Name = "panelChart_KMK";
+            panelChart_KMK.Size = new Size(962, 260);
+            panelChart_KMK.TabIndex = 6;
+            panelChart_KMK.Paint += panelChart_KMK_Paint;
             // 
             // FormMain_KMK
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(785, 552);
+            ClientSize = new Size(962, 568);
+            Controls.Add(panelChart_KMK);
             Controls.Add(dataGridViewComputers_KMK);
             Controls.Add(statusStripMain_KMK);
             Controls.Add(panelSidebar_KMK);
@@ -418,14 +480,16 @@
             toolStripMain_KMK.ResumeLayout(false);
             toolStripMain_KMK.PerformLayout();
             panelSidebar_KMK.ResumeLayout(false);
-            groupBoxSort_KMK.ResumeLayout(false);
-            groupBoxSort_KMK.PerformLayout();
             groupBoxSearch_KMK.ResumeLayout(false);
             groupBoxSearch_KMK.PerformLayout();
+            groupBoxSort_KMK.ResumeLayout(false);
+            groupBoxSort_KMK.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDownRamMax_KMK).EndInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDownRamMin_KMK).EndInit();
             statusStripMain_KMK.ResumeLayout(false);
             statusStripMain_KMK.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)chartRamStats_KMK).EndInit();
+            panelChart_KMK.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -467,5 +531,9 @@
         private ToolStripStatusLabel toolStripStatusLabelCount_KMK;
         private ComboBox comboBoxFilterFirm_KMK;
         private Label labelFilterFirm_KMK;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartRamStats_KMK;
+        private Panel panelChart_KMK;
+        private ToolStripButton toolStripButtonShowHelp_KMK;
+        private ToolStripButton toolStripButtonInfoAutor_KMK;
     }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using Tyuiu.KorovinMK.Sprint7.Project.V12.Lib;
+using System.Windows.Forms.DataVisualization.Charting;
 namespace Tyuiu.KorovinMK.Sprint7.Project.V12
 {
     public partial class FormMain_KMK : Form
@@ -27,6 +28,7 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12
 
             radioButtonSortAsc_KMK.CheckedChanged += Filters_Changed;
             radioButtonSortDesc_KMK.CheckedChanged += Filters_Changed;
+
         }
 
         private void ShowComputers(List<Computer> list)
@@ -34,6 +36,7 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12
             dataGridViewComputers_KMK.AutoGenerateColumns = false;
             dataGridViewComputers_KMK.DataSource = null;
             dataGridViewComputers_KMK.DataSource = list;
+            DrawChart(list);
         }
         private void LoadComputersFormFile(string path)
         {
@@ -67,6 +70,7 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12
 
         private void FormMain_KMK_Load(object sender, EventArgs e)
         {
+            PrepareChart();
             isUpdating_KMK = true;
 
             comboBoxSortColumn_KMK.Items.Clear();
@@ -362,6 +366,66 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12
             RefreshView();
 
             toolStripStatusLabelInfo_KMK.Text = "Фильтры сброшены";
+        }
+        private void PrepareChart()
+        {
+            chartRamStats_KMK.Series.Clear();
+            chartRamStats_KMK.Titles.Clear();
+            chartRamStats_KMK.Legends.Clear();
+
+            chartRamStats_KMK.Titles.Add("Количество компьютеров по объёму ОЗУ");
+
+            var series = new Series("RamCount");
+            series.ChartType = SeriesChartType.Bar;
+            series.IsValueShownAsLabel = true;
+            chartRamStats_KMK.Series.Add(series);
+
+            ChartArea area = chartRamStats_KMK.ChartAreas[0];
+            area.AxisX.Title = "Объём ОЗУ";
+            area.AxisY.Title = "Компьютеров, шт.";
+            area.AxisY.Interval = 1;
+        }
+        private void DrawChart(List<Computer> view)
+        {
+            Series series = chartRamStats_KMK.Series[0];
+            series.Points.Clear();
+
+            int position = 1;
+            foreach (KeyValuePair<int, int> pair in dataService_KMK.GetRamHistogram(view))
+            {
+                int index = series.Points.AddXY(position, pair.Value);
+                series.Points[index].AxisLabel = pair.Key + " ГБ";
+                position++;
+            }
+        }
+
+        private void statusStripMain_KMK_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+
+        }
+
+        private void panelChart_KMK_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void chartRamStats_KMK_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void toolStripButtonShowHelp_KMK_Click(object sender, EventArgs e)
+        {
+            var form = new FormHelp_KMK();
+            form.ShowDialog();
+
+
+        }
+
+        private void toolStripButtonInfoAutor_KMK_Click(object sender, EventArgs e)
+        {
+            var form = new FormAbout_KMK();
+            form.ShowDialog();
         }
     }
 }

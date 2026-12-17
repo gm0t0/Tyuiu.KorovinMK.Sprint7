@@ -194,6 +194,7 @@
             buttonCancel_KMK.TabIndex = 15;
             buttonCancel_KMK.Text = "Отмена";
             buttonCancel_KMK.UseVisualStyleBackColor = true;
+            buttonCancel_KMK.Click += buttonCancel_KMK_Click;
             // 
             // FormEditComputer_KMK
             // 

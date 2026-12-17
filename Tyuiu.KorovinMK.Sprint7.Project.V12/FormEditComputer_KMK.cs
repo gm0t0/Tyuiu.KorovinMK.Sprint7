@@ -70,5 +70,10 @@ namespace Tyuiu.KorovinMK.Sprint7.Project.V12
             Result = computer;
             DialogResult = DialogResult.OK;
         }
+
+        private void buttonCancel_KMK_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
